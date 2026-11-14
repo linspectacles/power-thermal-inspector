@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "linspectacles-power-thermal-inspector",
+  "name": "Power and Thermal Inspector",
+  "version": "0.0.7",
+  "author": "brunonlinespace",
+  "editor": "brunonlinespace",
+  "publisher": "brunonlinespace",
+  "organization_id": "linspectacles",
+  "organization_url": "https://github.com/linspectacles/",
+  "repository": "https://github.com/linspectacles/power-thermal-inspector",
+  "order": 58,
+  "entrypoint": "power_thermal_inspector/applet.py",
+  "factory": "create_applet",
+  "standalone": "standalone.py",
+  "description": "Read-only Linux power and thermal inspector for thermal zones, cooling devices, CPU frequency policies, power supplies and kernel power-cap domains.",
+  "platforms": [
+    "linux"
+  ],
+  "read_only": true
+}
