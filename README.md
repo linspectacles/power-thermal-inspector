@@ -9,16 +9,16 @@ Current release: **0.0.7**
 Repository: <https://github.com/linspectacles/power-thermal-inspector>
 
 <p align="center">
-  <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/power-thermal-inspector.png">
+  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/applets/power-thermal-inspector.png">
     <img
-      src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/linspectacles/power-thermal-inspector.png"
+      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/applets/power-thermal-inspector.png"
       alt="Power and Thermal Inspector screenshot"
       width="900"
     >
   </a>
 </p>
 
-## What Power and Thermal Inspector is
+## Overview
 
 Power and Thermal Inspector reads the kernel interfaces already exposed through sysfs and presents them as five focused inventories. Values are snapshots: they remain unchanged until Refresh is requested.
 
@@ -37,7 +37,7 @@ The applet intentionally does **not** include a background monitor. Its job is t
 - Metadata Details keeps raw source context available alongside formatted values.
 - No setting writes and no background sampling.
 
-## Views and sources
+## Data sources and acquisition
 
 ### Thermal Zones and Cooling Devices
 
@@ -57,11 +57,11 @@ Primary source is `/sys/class/thermal`, including `thermal_zone*` and `cooling_d
 
 Optional context can come from `/sys/class/hwmon/*` and `/sys/firmware/acpi/platform_profile*` when present.
 
-## Interface and export
+## Interface
 
 The View selector switches between the five inventories. Search/filter controls, sortable table, Metadata Details, Horizontal/Vertical layout and Options follow the common LinSpectacles shell. Export can include selected views in Plain Text, CSV, JSON or Markdown.
 
-## Read-only guarantees
+## Read-only and scope boundaries
 
 The applet does not write governors, frequency limits, thermal trip points, cooling states, fan settings, battery thresholds, platform profiles, power-cap constraints or any other sysfs control.
 
@@ -85,6 +85,8 @@ The current source is directly runnable on Linux. Runtime requirements are delib
 - Linux with the relevant sysfs class/device interfaces; individual views can be empty when the platform does not expose that subsystem.
 
 A local virtual environment is a straightforward way to run the applet without installing its Python GUI dependency into the system Python environment:
+
+The standalone launcher imports the `linspectacles_power_thermal_inspector` package. If your extracted source folder has a different name (for example, `power-thermal-inspector-main` after downloading from GitHub), rename it to `linspectacles_power_thermal_inspector` first. Run the following commands from its parent directory:
 
 ```bash
 python3 -m venv .venv
@@ -114,16 +116,16 @@ The applet source is contained in:
 ```text
 linspectacles_power_thermal_inspector/
 ├── __init__.py
-├── standalone.py
-├── LICENSE
 ├── applet.json
+├── LICENSE
 ├── README.md
+├── standalone.py
 └── power_thermal_inspector/
     ├── __init__.py
-    ├── applet.py
     ├── _support.py
-    ├── power_thermal_data.py
+    ├── applet.py
     ├── icon.png
+    ├── power_thermal_data.py
     └── README.md
 ```
 
@@ -131,7 +133,7 @@ linspectacles_power_thermal_inspector/
 
 ## Configuration
 
-UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. The exact persisted presentation fields depend on the applet, but are limited to UI/inspection presentation state such as view/filter choices, columns, sorting, splitter/layout state and Metadata Details where implemented.
+UI preferences are stored through Qt `QSettings` under the `brunonlinespace` organisation and the applet’s application name. Power and Thermal Inspector saves the active view, per-view filters, column widths and sorting, and Metadata Details visibility and layout.
 
 The applet does not use configuration persistence as a path to modify the inspected Linux subsystem.
 
@@ -147,6 +149,7 @@ GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
 
 - LinSpectacles organisation: <https://github.com/linspectacles/>
 - LinSpectacles Hub: <https://github.com/linspectacles/linspectacles-hub>
+- LinSpectacles Fedora COPR: <https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/>
 - Repository: <https://github.com/linspectacles/power-thermal-inspector>
 - Issues: <https://github.com/linspectacles/power-thermal-inspector/issues>
 
